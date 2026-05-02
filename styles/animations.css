@@ -1,0 +1,179 @@
+/* ===== ALL KEYFRAME ANIMATIONS ===== */
+
+/* Screen transitions */
+@keyframes screenFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal scale-bounce entrance */
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Loading bar fill */
+@keyframes loadingBarPulse {
+  0%, 100% { box-shadow: 0 0 6px #ff00ff, 0 0 18px #ff00ff55; }
+  50%       { box-shadow: 0 0 12px #ff00ff, 0 0 32px #ff00ff88; }
+}
+
+/* Loading logo glitch */
+@keyframes glitchTitle {
+  0%   { transform: translate(0,0);       clip-path: inset(0 0 100% 0); }
+  5%   { transform: translate(-3px, 1px); clip-path: inset(20% 0 60% 0); }
+  10%  { transform: translate(3px,-1px);  clip-path: inset(60% 0 10% 0); }
+  15%  { transform: translate(0,0);       clip-path: inset(0 0 0 0); }
+  100% { transform: translate(0,0);       clip-path: inset(0 0 0 0); }
+}
+
+@keyframes glitchTitleAlt {
+  0%  { transform: translate(0); opacity: 0; }
+  5%  { transform: translate(3px, -2px); opacity: 0.8; }
+  10% { transform: translate(-3px, 2px); opacity: 0.6; }
+  15% { transform: translate(0); opacity: 0; }
+  100%{ transform: translate(0); opacity: 0; }
+}
+
+/* Neon title pulse */
+@keyframes neonPulse {
+  0%, 100% { text-shadow: 0 0 8px var(--neon-cyan), 0 0 24px var(--neon-cyan), 0 0 48px var(--neon-cyan); }
+  50%       { text-shadow: 0 0 4px var(--neon-cyan), 0 0 12px var(--neon-cyan), 0 0 24px var(--neon-cyan); }
+}
+
+/* Word burst on typed correctly */
+@keyframes wordBurst {
+  0%   { transform: scale(1);   opacity: 1; }
+  40%  { transform: scale(1.4); opacity: 0.8; }
+  100% { transform: scale(0.2); opacity: 0; }
+}
+
+/* Word fade-miss on missed word */
+@keyframes wordMiss {
+  0%   { opacity: 1; transform: translateX(0); }
+  20%  { transform: translateX(-6px); }
+  40%  { transform: translateX(6px); }
+  60%  { transform: translateX(-4px); }
+  80%  { transform: translateX(4px); }
+  100% { opacity: 0; transform: translateX(0); }
+}
+
+/* Particle fly-out */
+@keyframes particleFly {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to   { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+/* Screen shake */
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  15%       { transform: translate(-8px, 3px); }
+  30%       { transform: translate(8px, -3px); }
+  45%       { transform: translate(-6px, 5px); }
+  60%       { transform: translate(6px, -2px); }
+  75%       { transform: translate(-4px, 4px); }
+  90%       { transform: translate(4px, -1px); }
+}
+
+/* Combo milestone popup */
+@keyframes comboPopup {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  30%  { opacity: 1; transform: translate(-50%, -80%) scale(1.2); }
+  70%  { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -130%) scale(0.9); }
+}
+
+/* Power-up banner slide */
+@keyframes powerUpBannerIn {
+  from { transform: translateY(-80px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+@keyframes powerUpBannerOut {
+  from { transform: translateY(0);  opacity: 1; }
+  to   { transform: translateY(-80px); opacity: 0; }
+}
+
+/* Golden word shimmer */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Shield pulse ring */
+@keyframes shieldRing {
+  0%   { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.6); }
+  70%  { box-shadow: 0 0 0 12px rgba(96, 165, 250, 0); }
+  100% { box-shadow: 0 0 0 0   rgba(96, 165, 250, 0); }
+}
+
+/* Clear screen flash */
+@keyframes clearFlash {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+/* Score delta float */
+@keyframes scoreDelta {
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+
+/* Life lost heartbeat / shrink */
+@keyframes lifeLost {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.4); }
+  60%  { transform: scale(0.3); opacity: 0.5; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* Life icon idle pulse */
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.1); }
+}
+
+/* Game over title glitch-in */
+@keyframes gameOverIn {
+  0%   { letter-spacing: 0.5em; opacity: 0; }
+  60%  { letter-spacing: 0.05em; opacity: 1; }
+  80%  { letter-spacing: 0.15em; }
+  100% { letter-spacing: 0.08em; opacity: 1; }
+}
+
+/* Scanline sweep on game area */
+@keyframes scanlineSweep {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(100%); }
+}
+
+/* Fast word extra glow flicker */
+@keyframes fastFlicker {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.85; }
+}
+
+/* Input cursor blink */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Power-up word pulsing border */
+@keyframes powerUpWordPulse {
+  0%, 100% { box-shadow: 0 0 6px currentColor, 0 0 14px currentColor; }
+  50%       { box-shadow: 0 0 12px currentColor, 0 0 28px currentColor; }
+}
+
+/* HUD combo glow */
+@keyframes comboBeat {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); }
+}
+
+/* Hiscore new badge bounce */
+@keyframes badgeBounce {
+  0%   { transform: scale(0) rotate(-10deg); opacity: 0; }
+  60%  { transform: scale(1.2) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg);  opacity: 1; }
+}

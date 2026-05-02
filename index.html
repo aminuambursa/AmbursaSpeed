@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmbursaSpeed — Type or Die</title>
+
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+  <link rel="stylesheet" href="styles/game.css" />
+  <link rel="stylesheet" href="styles/ui.css" />
+  <link rel="stylesheet" href="styles/powerups.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: LOADING  (active by default, 5s auto-hide)
+     ============================================================ -->
+<div id="screen-loading" class="screen active">
+  <div class="loading-logo" data-text="AmbursaSpeed">AmbursaSpeed</div>
+  <div class="loading-tagline">Master the art of speed typing</div>
+  <div class="loading-bar-track">
+    <div id="loading-bar" class="loading-bar-fill"></div>
+  </div>
+  <div id="loading-tip" class="loading-tip"></div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: MENU
+     ============================================================ -->
+<div id="screen-menu" class="screen">
+  <!-- Decorative background falling words (injected by UIManager) -->
+  <div class="menu-bg-words" id="menu-bg-words"></div>
+
+  <div class="menu-container">
+    <h1 class="game-title">AmbursaSpeed</h1>
+    <p class="game-subtitle">Type falling words before they hit the ground!</p>
+
+    <div class="menu-section">
+      <div class="menu-section-label">Difficulty</div>
+      <div class="btn-row">
+        <button class="btn btn-diff" data-diff="easy">Easy</button>
+        <button class="btn btn-diff active" data-diff="medium">Medium</button>
+        <button class="btn btn-diff" data-diff="hard">Hard</button>
+      </div>
+    </div>
+
+    <div class="menu-actions">
+      <button id="btn-start" class="btn btn-primary">▶ Start Game</button>
+      <div class="btn-row">
+        <button id="btn-how-to-play" class="btn">How to Play</button>
+        <button id="btn-hiscores" class="btn">High Scores</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: GAME
+     ============================================================ -->
+<div id="screen-game" class="screen">
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="hud-left">
+      <div id="hud-score" class="hud-score">0</div>
+      <div id="hud-combo" class="hud-combo">×1</div>
+    </div>
+    <div class="hud-center">
+      <div id="hud-powerups" class="hud-powerups"></div>
+    </div>
+    <div class="hud-right">
+      <div id="hud-lives" class="hud-lives"></div>
+      <button id="btn-pause" class="btn-pause" title="Pause (Esc)">⏸</button>
+    </div>
+  </div>
+
+  <!-- Falling words area -->
+  <div id="game-area">
+    <!-- FallingWordRenderer injects .falling-word elements here -->
+    <div id="pu-banner"></div>
+    <div id="clear-flash"></div>
+  </div>
+
+  <!-- Current typed buffer -->
+  <div class="input-display">
+    <span id="input-buffer"></span><span class="input-cursor"></span>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     SCREEN 4: GAME OVER
+     ============================================================ -->
+<div id="screen-gameover" class="screen">
+  <div class="gameover-container">
+    <h2 class="gameover-title">Game Over</h2>
+
+    <div>
+      <div class="gameover-score-label">Final Score</div>
+      <div id="gameover-score" class="gameover-score-value">0</div>
+    </div>
+
+    <div id="gameover-hiscore-badge" class="gameover-hiscore" style="display:none">
+      🏆 New High Score! Rank #<span id="gameover-rank"></span>
+    </div>
+
+    <div class="gameover-stats">
+      <div class="stat-card">
+        <div id="stat-words" class="stat-value">0</div>
+        <div class="stat-label">Words<br>Typed</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-combo" class="stat-value">×1</div>
+        <div class="stat-label">Best<br>Combo</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-accuracy" class="stat-value">0%</div>
+        <div class="stat-label">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="gameover-actions">
+      <button id="btn-play-again" class="btn btn-primary">▶ Play Again</button>
+      <button id="btn-go-menu" class="btn">Menu</button>
+      <button id="btn-go-hiscores" class="btn">High Scores</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: HIGH SCORES
+     ============================================================ -->
+<div id="screen-hiscores" class="screen">
+  <div class="hiscores-container">
+    <div class="hiscores-title">High Scores</div>
+
+    <div class="hiscore-tabs">
+      <button class="hiscore-tab active" data-tab="easy">Easy</button>
+      <button class="hiscore-tab" data-tab="medium">Medium</button>
+      <button class="hiscore-tab" data-tab="hard">Hard</button>
+    </div>
+
+    <ol id="hiscore-list" class="hiscore-list"></ol>
+
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:4px;">
+      <button id="btn-clear-scores" class="btn" style="font-size:0.75rem">Clear Scores</button>
+      <button id="btn-back-to-menu" class="btn btn-primary">Back to Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL: HOW TO PLAY
+     ============================================================ -->
+<div id="modal-howtoplay" class="modal hidden">
+  <div class="modal-box">
+    <div class="howtoplay-title">How to Play</div>
+
+    <div class="howtoplay-section">
+      <h4>Basics</h4>
+      <p style="font-size:0.85rem; color:var(--text-primary); line-height:1.6">
+        Words fall from the top of the screen. Type any word you see to destroy it and earn points.
+        Miss a word and you lose a life. Lose all 3 lives — game over!
+      </p>
+    </div>
+
+    <div class="howtoplay-section">
+      <h4>Word Types</h4>
+      <div class="word-type-row">
+        <span class="word-sample normal">word</span>
+        <span style="font-size:0.82rem">Normal — standard points</span>
+      </div>
+      <div class="word-type-row">
+        <span class="word-sample bonus">word</span>
+        <span style="font-size:0.82rem">Bonus (green) — 2× points</span>
+      </div>
+      <div class="word-type-row">
+        <span class="word-sample golden">word</span>
+        <span style="font-size:0.82rem">Golden — 3× points, shimmering</span>
+      </div>
+      <div class="word-type-row">
+        <span class="word-sample fast">word</span>
+        <span style="font-size:0.82rem">Fast (cyan) — falls 2× faster</span>
+      </div>
+    </div>
+
+    <div class="howtoplay-section">
+      <h4>Power-Ups — type the word to activate!</h4>
+      <div class="word-type-row">
+        <span class="word-sample" style="color:var(--pu-slow);border-color:var(--pu-slow)">slow</span>
+        <span style="font-size:0.82rem">⏱ Slow Time — all words fall slowly for 6s</span>
+      </div>
+      <div class="word-type-row">
+        <span class="word-sample" style="color:var(--pu-shield);border-color:var(--pu-shield)">safe</span>
+        <span style="font-size:0.82rem">🛡 Shield — blocks the next missed word</span>
+      </div>
+      <div class="word-type-row">
+        <span class="word-sample" style="color:var(--pu-double);border-color:var(--pu-double)">boost</span>
+        <span style="font-size:0.82rem">⚡ Double XP — 2× points for 10s</span>
+      </div>
+      <div class="word-type-row">
+        <span class="word-sample" style="color:var(--pu-clear);border-color:var(--pu-clear)">nova</span>
+        <span style="font-size:0.82rem">💥 Nova Clear — destroys all words instantly</span>
+      </div>
+    </div>
+
+    <div class="howtoplay-section">
+      <h4>Combos</h4>
+      <p style="font-size:0.82rem; color:var(--text-primary); line-height:1.6">
+        Type words consecutively without missing to build a combo multiplier.
+        Streaks of 3→1.5×, 6→2×, 10→3×, 20→5×. Missing a word resets your streak.
+      </p>
+    </div>
+
+    <div class="modal-actions">
+      <button id="btn-howtoplay-close" class="btn btn-primary">Got it!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL: PAUSE
+     ============================================================ -->
+<div id="modal-pause" class="modal hidden">
+  <div class="modal-box" style="text-align:center; max-width:360px;">
+    <div class="pause-title">Paused</div>
+    <div class="pause-actions">
+      <button id="btn-resume" class="btn btn-primary">▶ Resume</button>
+      <button id="btn-quit-to-menu" class="btn">Quit to Menu</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* ===== POWER-UP WORD STYLES ===== */
+.word-powerup {
+  border-width: 2px;
+  animation: powerUpWordPulse 0.8s ease infinite;
+}
+
+.word-powerup.pu-slow {
+  color: var(--pu-slow);
+  border-color: var(--pu-slow);
+  text-shadow: 0 0 8px var(--pu-slow), 0 0 20px var(--pu-slow);
+  background: rgba(168, 85, 247, 0.12);
+}
+
+.word-powerup.pu-shield {
+  color: var(--pu-shield);
+  border-color: var(--pu-shield);
+  text-shadow: 0 0 8px var(--pu-shield), 0 0 20px var(--pu-shield);
+  background: rgba(96, 165, 250, 0.12);
+}
+
+.word-powerup.pu-double {
+  color: var(--pu-double);
+  border-color: var(--pu-double);
+  text-shadow: 0 0 8px var(--pu-double), 0 0 20px var(--pu-double);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.word-powerup.pu-clear {
+  color: var(--pu-clear);
+  border-color: var(--pu-clear);
+  text-shadow: 0 0 8px var(--pu-clear), 0 0 20px var(--pu-clear);
+  background: rgba(248, 113, 113, 0.12);
+}
+
+/* ===== ACTIVE POWER-UP HUD PILLS ===== */
+.pu-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  border: 1px solid currentColor;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase;
+  animation: powerUpWordPulse 1.2s ease infinite;
+}
+
+.pu-pill.pu-slow   { color: var(--pu-slow);   background: rgba(168, 85, 247, 0.15); }
+.pu-pill.pu-shield { color: var(--pu-shield); background: rgba(96, 165, 250, 0.15);  animation: shieldRing 1.4s ease infinite; }
+.pu-pill.pu-double { color: var(--pu-double); background: rgba(251, 191, 36, 0.15); }
+.pu-pill.pu-clear  { color: var(--pu-clear);  background: rgba(248, 113, 113, 0.15); }
+
+/* ===== POWER-UP ACTIVATION BANNER ===== */
+#pu-banner {
+  position: absolute;
+  top: 10px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  pointer-events: none;
+}
+
+.pu-banner-inner {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 24px;
+  border-radius: var(--radius-lg);
+  border: 2px solid currentColor;
+  font-size: 1rem; font-weight: 800; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+.pu-banner-inner.pu-slow   {
+  color: var(--pu-slow); background: rgba(168, 85, 247, 0.2);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+.pu-banner-inner.pu-shield {
+  color: var(--pu-shield); background: rgba(96, 165, 250, 0.2);
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+}
+.pu-banner-inner.pu-double {
+  color: var(--pu-double); background: rgba(251, 191, 36, 0.2);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+}
+.pu-banner-inner.pu-clear  {
+  color: var(--pu-clear); background: rgba(248, 113, 113, 0.2);
+  box-shadow: 0 0 20px rgba(248, 113, 113, 0.5);
+}
+
+.pu-banner-visible  { animation: powerUpBannerIn  0.3s ease forwards; }
+.pu-banner-hidden   { animation: powerUpBannerOut 0.3s ease forwards; }
+
+/* ===== PARTICLES ===== */
+.particle {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 30;
+  animation: particleFly 0.6s ease forwards;
+}
+
+/* ===== SCORE DELTA FLOAT ===== */
+.score-delta {
+  position: absolute;
+  font-size: 0.9rem; font-weight: 800;
+  color: var(--neon-yellow);
+  text-shadow: var(--glow-yellow);
+  pointer-events: none;
+  z-index: 30;
+  animation: scoreDelta 0.8s ease forwards;
+  white-space: nowrap;
+}
+
+/* ===== COMBO MILESTONE POPUP ===== */
+.combo-popup {
+  position: absolute;
+  font-size: 1.4rem; font-weight: 900;
+  color: var(--neon-magenta);
+  text-shadow: var(--glow-magenta);
+  pointer-events: none;
+  z-index: 30;
+  animation: comboPopup 0.7s ease forwards;
+  white-space: nowrap;
+  letter-spacing: 0.08em;
+}

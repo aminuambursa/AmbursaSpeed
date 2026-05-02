@@ -1,0 +1,176 @@
+/* ===== CSS CUSTOM PROPERTIES — SYNTHWAVE / NEON THEME ===== */
+:root {
+  --bg-primary:    #0a0012;
+  --bg-secondary:  #0d001a;
+  --bg-card:       #130022;
+  --bg-hud:        #0e001f;
+
+  --neon-cyan:     #00f5ff;
+  --neon-magenta:  #ff00ff;
+  --neon-yellow:   #ffe600;
+  --neon-green:    #00ff88;
+  --neon-orange:   #ff6e00;
+  --neon-pink:     #ff2d78;
+
+  --text-primary:  #e8d5ff;
+  --text-dim:      #6040a0;
+  --text-bright:   #ffffff;
+
+  /* Word type colors */
+  --word-normal:   #d0c8ff;
+  --word-bonus:    #00ff88;
+  --word-golden:   #ffd700;
+  --word-fast:     #00f5ff;
+  --word-matched:  #ff00ff;
+
+  /* Power-up colors */
+  --pu-slow:    #a855f7;
+  --pu-shield:  #60a5fa;
+  --pu-double:  #fbbf24;
+  --pu-clear:   #f87171;
+
+  /* Glow helpers */
+  --glow-cyan:    0 0 6px #00f5ff, 0 0 18px #00f5ff55;
+  --glow-magenta: 0 0 6px #ff00ff, 0 0 18px #ff00ff55;
+  --glow-yellow:  0 0 6px #ffe600, 0 0 18px #ffe60055;
+  --glow-green:   0 0 6px #00ff88, 0 0 18px #00ff8855;
+  --glow-gold:    0 0 8px #ffd700, 0 0 24px #ffd70077;
+  --glow-pink:    0 0 6px #ff2d78, 0 0 18px #ff2d7855;
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+
+  --transition: 0.2s ease;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== SCREEN SYSTEM ===== */
+.screen {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+.screen.active {
+  opacity: 1; pointer-events: all;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 3px; }
+
+/* ===== SYNTHWAVE GRID BACKGROUND ===== */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(160, 85, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 85, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== SCANLINE OVERLAY ===== */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--text-dim);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.9rem; font-weight: 600; letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: var(--transition);
+  text-transform: uppercase;
+}
+.btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  transform: translateY(-1px);
+}
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  padding: 14px 36px;
+  border-color: var(--neon-magenta);
+  color: var(--neon-magenta);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  box-shadow: var(--glow-magenta);
+}
+.btn-primary:hover {
+  background: rgba(255, 0, 255, 0.12);
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+  box-shadow: var(--glow-pink);
+}
+
+.btn.active {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  background: rgba(0, 245, 255, 0.1);
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-icon {
+  padding: 8px 12px;
+  min-width: 40px;
+  font-size: 1.1rem;
+}
+
+/* ===== MODAL OVERLAY ===== */
+.modal {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 0, 18, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+.modal.hidden {
+  opacity: 0; pointer-events: none;
+}
+.modal-box {
+  background: var(--bg-card);
+  border: 1.5px solid rgba(160, 85, 255, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 32px 40px;
+  max-width: min(520px, 94vw);
+  width: 100%;
+  box-shadow: 0 0 40px rgba(160, 85, 255, 0.2);
+  animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
